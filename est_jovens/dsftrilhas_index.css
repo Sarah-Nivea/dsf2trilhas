@@ -1,0 +1,646 @@
+
+/* =========================================
+   RESET GERAL
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* =========================================
+   CORES DO PROGRAMA TRILHAS
+========================================= */
+
+:root {
+    --brand-primary: #F67841;
+    --brand-secondary: #F3541C;
+    --brand-tertiary: #E43A12;
+    --brand-highlight: #2135A6;
+
+    --text-primary: #292524;
+    --text-secondary: #57534E;
+    --text-tertiary: #8F8881;
+
+    --surface-primary: #FFFFFF;
+    --surface-secondary: #FEE7D6;
+
+    --stroke-default: #D6D3D1;
+
+    --semantic-error: #DC2626;
+}
+
+/* =========================================
+   FUNDO ESTRELADO
+========================================= */
+
+body {
+    background-color: #07152E;
+
+    background-image:
+        radial-gradient(2px 2px at 20px 30px, white, transparent),
+        radial-gradient(2px 2px at 100px 80px, white, transparent),
+        radial-gradient(1px 1px at 180px 150px, #F67841, transparent),
+        radial-gradient(2px 2px at 250px 40px, white, transparent),
+        radial-gradient(1px 1px at 320px 120px, white, transparent),
+        radial-gradient(2px 2px at 400px 200px, white, transparent),
+        linear-gradient(180deg, #07152E, #102B50);
+
+    background-size:
+        250px 250px,
+        350px 350px,
+        400px 400px,
+        450px 450px,
+        300px 300px,
+        500px 500px,
+        100% 100%;
+
+    color: var(--text-primary);
+
+    min-height: 100vh;
+    padding: 20px;
+
+    position: relative;
+}
+
+/* =========================================
+   ESTRELAS BRILHANDO
+========================================= */
+
+body::before {
+    content: "";
+
+    position: fixed;
+    inset: 0;
+
+    background-image:
+        radial-gradient(2px 2px at 10% 20%, white, transparent),
+        radial-gradient(2px 2px at 30% 70%, white, transparent),
+        radial-gradient(3px 3px at 70% 30%, white, transparent),
+        radial-gradient(2px 2px at 85% 80%, white, transparent),
+        radial-gradient(2px 2px at 50% 50%, #F67841, transparent);
+
+    background-size: 350px 350px;
+
+    pointer-events: none;
+
+    animation: brilho-estrelas 4s ease-in-out infinite alternate;
+
+    z-index: 0;
+}
+
+@keyframes brilho-estrelas {
+    from {
+        opacity: 0.3;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* =========================================
+   LAYOUT PRINCIPAL
+========================================= */
+
+.layout-inscricao {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+
+    gap: 35px;
+
+    max-width: 1400px;
+    width: 100%;
+
+    margin: 20px auto;
+    padding: 10px;
+
+    position: relative;
+    z-index: 1;
+}
+
+/* =========================================
+   IMAGEM LATERAL
+========================================= */
+
+.imagem-lateral {
+    flex: 1;
+
+    max-width: 420px;
+    min-height: 550px;
+
+    background: linear-gradient(
+        145deg,
+        #2135A6,
+        #172778
+    );
+
+    border-radius: 15px;
+    padding: 30px;
+
+    color: white;
+    text-align: center;
+
+    position: sticky;
+    top: 20px;
+
+    box-shadow: 0 8px 25px rgba(33, 53, 166, 0.25);
+}
+
+.imagem-lateral img {
+    width: 100%;
+    max-width: 300px;
+    height: auto;
+
+    object-fit: contain;
+
+    margin-top: 60px;
+}
+
+.imagem-lateral h2 {
+    font-size: 28px;
+    margin-top: 30px;
+    color: white;
+}
+
+.imagem-lateral p {
+    font-size: 17px;
+    line-height: 1.6;
+
+    margin-top: 15px;
+
+    color: #F1F5F9;
+}
+
+.estrelas-decorativas {
+    margin-top: 40px;
+    font-size: 25px;
+    letter-spacing: 10px;
+    color: #FFFFFF;
+}
+
+/* =========================================
+   FORMULÁRIO
+========================================= */
+
+.container {
+    background: var(--surface-primary);
+
+    padding: 30px;
+    border-radius: 15px;
+
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+
+    width: 100%;
+    max-width: 750px;
+
+    flex: 1.5;
+}
+
+/* =========================================
+   TÍTULO
+========================================= */
+
+h1 {
+    text-align: center;
+
+    color: var(--brand-highlight);
+
+    margin-bottom: 25px;
+
+    font-size: 25px;
+    line-height: 1.4;
+}
+
+/* =========================================
+   FIELDSET
+========================================= */
+
+fieldset {
+    border: 1px solid var(--stroke-default);
+
+    padding: 20px;
+
+    border-radius: 8px;
+
+    margin-bottom: 20px;
+
+    background-color: #FFFFFF;
+}
+
+legend {
+    font-weight: bold;
+
+    color: var(--brand-secondary);
+
+    padding: 0 10px;
+
+    font-size: 17px;
+}
+
+/* =========================================
+   LABELS
+========================================= */
+
+label {
+    display: block;
+
+    font-weight: bold;
+
+    margin-bottom: 5px;
+    margin-top: 12px;
+
+    color: var(--text-secondary);
+}
+
+/* =========================================
+   CAMPOS
+========================================= */
+
+input:not([type="radio"]):not([type="checkbox"]),
+select,
+textarea {
+    width: 100%;
+
+    padding: 12px;
+
+    border: 1px solid var(--stroke-default);
+    border-radius: 5px;
+
+    font-size: 14px;
+
+    background-color: #F8FAFC;
+
+    margin-bottom: 12px;
+
+    color: var(--text-primary);
+
+    transition: 0.3s;
+}
+
+/* FOCO NOS CAMPOS */
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--brand-primary);
+
+    outline: none;
+
+    box-shadow: 0 0 5px rgba(246, 120, 65, 0.3);
+
+    background-color: #FFFFFF;
+}
+
+/* ÁREA DE TEXTO */
+
+textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+/* =========================================
+   RADIO E CHECKBOX
+========================================= */
+
+input[type="radio"],
+input[type="checkbox"] {
+    accent-color: var(--brand-secondary);
+
+    width: auto;
+    margin-right: 5px;
+}
+
+/* OPÇÕES DE RADIO */
+
+.opcoes-radio {
+    display: flex;
+    gap: 25px;
+}
+
+.opcoes-radio label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+
+    font-weight: normal;
+}
+
+/* OPÇÕES DE CONHECIMENTOS */
+
+.checkbox-group,
+.opcoes-conhecimentos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.opcoes-conhecimentos label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+
+    font-size: 14px;
+    font-weight: normal;
+
+    margin: 5px 0;
+}
+
+/* =========================================
+   TERMOS E REGULAMENTO
+========================================= */
+
+.termos-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    margin-top: 15px;
+}
+
+.termos-container label {
+    margin: 0;
+    font-weight: normal;
+}
+
+/* =========================================
+   BOTÕES
+========================================= */
+
+.buttons,
+.botoes {
+    display: flex;
+    justify-content: space-between;
+
+    gap: 15px;
+
+    margin-top: 20px;
+}
+
+button {
+    padding: 12px 15px;
+
+    border: none;
+    border-radius: 7px;
+
+    cursor: pointer;
+
+    font-size: 16px;
+    font-weight: bold;
+
+    flex: 1;
+
+    transition: all 0.3s ease;
+}
+
+/* ENVIAR */
+
+button[type="submit"] {
+    background-color: var(--brand-secondary);
+    color: white;
+}
+
+/* LIMPAR */
+
+button[type="reset"] {
+    background-color: var(--brand-highlight);
+    color: white;
+}
+
+/* HOVER */
+
+button:hover {
+    opacity: 0.9;
+    transform: translateY(-2px);
+}
+
+button[type="submit"]:hover {
+    background-color: var(--brand-tertiary);
+}
+
+button[type="reset"]:hover {
+    background-color: #172778;
+}
+
+/* =========================================
+   MENSAGEM DE CONFIRMAÇÃO
+========================================= */
+
+.confirmation-message {
+    display: none;
+
+    text-align: center;
+
+    margin-top: 20px;
+    padding: 15px;
+
+    background-color: var(--semantic-error);
+
+    color: white;
+
+    border-radius: 5px;
+}
+
+/* =========================================
+   RECIPIENTE DA NEVE
+========================================= */
+
+#snow-container {
+    position: fixed;
+
+    inset: 0;
+
+    overflow: hidden;
+
+    pointer-events: none;
+
+    z-index: 0;
+}
+
+/* FLOCOS DE NEVE */
+
+.floco {
+    position: absolute;
+
+    top: -20px;
+
+    color: white;
+
+    user-select: none;
+
+    text-shadow: 0 0 8px white;
+
+    animation: cair-neve linear infinite;
+}
+
+/* ANIMAÇÃO DA NEVE */
+
+@keyframes cair-neve {
+
+    0% {
+        transform: translate3d(0, -10px, 0) rotate(0deg);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 0.9;
+    }
+
+    90% {
+        opacity: 0.9;
+    }
+
+    100% {
+        transform: translate3d(50px, 110vh, 0) rotate(360deg);
+        opacity: 0;
+    }
+
+}
+
+/* =========================================
+   TABLETS
+========================================= */
+
+@media (max-width: 850px) {
+
+    .layout-inscricao {
+        flex-direction: column;
+        align-items: center;
+
+        gap: 20px;
+    }
+
+    .imagem-lateral {
+        position: static;
+
+        width: 100%;
+        max-width: 750px;
+
+        min-height: auto;
+    }
+
+    .imagem-lateral img {
+        margin-top: 10px;
+
+        max-width: 180px;
+    }
+
+    .imagem-lateral h2 {
+        margin-top: 10px;
+    }
+
+    .container {
+        width: 100%;
+        max-width: 750px;
+    }
+
+}
+
+/* =========================================
+   CELULARES
+========================================= */
+
+@media (max-width: 480px) {
+
+    body {
+        padding: 10px;
+    }
+
+    .layout-inscricao {
+        padding: 5px;
+    }
+
+    .container {
+        padding: 15px;
+    }
+
+    h1 {
+        font-size: 20px;
+    }
+
+    fieldset {
+        padding: 12px;
+    }
+
+    .botoes,
+    .buttons {
+        flex-direction: column;
+    }
+
+    .imagem-lateral {
+        padding: 20px;
+    }
+
+    .imagem-lateral h2 {
+        font-size: 23px;
+    }
+
+    .imagem-lateral p {
+        font-size: 15px;
+    }
+
+}
+
+/* =========================================
+   ACESSIBILIDADE
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    body::before {
+        animation: none;
+    }
+
+    .floco {
+        display: none;
+        animation: none;
+    }
+
+    button {
+        transition: none;
+    }
+
+
+
+
+/* Campo com erro */
+.campo-erro {
+    border: 2px solid #dc2626 !important;
+    background-color: #fff1f2 !important;
+    outline: none;
+}
+
+/* Mensagem de erro */
+.mensagem-erro {
+    display: block;
+    color: #dc2626;
+    font-size: 13px;
+    font-weight: 600;
+    margin-top: 5px;
+    margin-bottom: 10px;
+}
+
+/* Ícone de erro */
+.icone-erro {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    background-color: #dc2626;
+    color: white;
+    border-radius: 50%;
+    font-size: 12px;
+    margin-right: 4px;
+}
+
+/* Destaque ao passar o mouse */
+.campo-erro:focus {
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.15);
+}
+
+
+}
