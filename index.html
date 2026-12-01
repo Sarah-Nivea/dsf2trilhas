@@ -9,18 +9,17 @@
     <title>Inscrição - Programa de Formação</title>
 
     <link rel="stylesheet" href="dsftrilhas_index.css">
-    
 </head>
 
 <body>
-<form action="#" method="post" enctype="multipart/form-data" novalidate></form>
+
     <div class="layout-inscricao">
 
         <!-- IMAGEM LATERAL -->
         <div class="imagem-lateral">
 
             <img src="imagens/logotrilhas.png"
-                 alt="Programa Trilhas">
+                 alt="Logo do Programa Trilhas">
 
             <h2>Programa Trilhas</h2>
 
@@ -41,7 +40,11 @@
 
             <h1>Formulário de Inscrição Para o Programa Trilhas</h1>
 
-            <form action="#" method="post" enctype="multipart/form-data">
+            <form id="form-inscricao"
+                  action="#"
+                  method="post"
+                  enctype="multipart/form-data"
+                  novalidate>
 
                 <!-- DADOS PESSOAIS -->
                 <fieldset>
@@ -49,33 +52,69 @@
                     <legend>Dados Pessoais</legend>
 
                     <label for="nome">Nome Completo:</label>
-                    <input type="text" id="nome" name="nome" required>
+                    <input type="text"
+                           id="nome"
+                           name="nome"
+                           placeholder="Digite seu nome completo"
+                           minlength="3"
+                           autocomplete="name"
+                           required>
 
                     <label for="nascimento">Data de Nascimento:</label>
-                    <input type="date" id="nascimento" name="nascimento" required>
+                    <input type="date"
+                           id="nascimento"
+                           name="nascimento"
+                           required>
 
                     <label for="cpf">CPF:</label>
-                    <input type="text" id="cpf" name="cpf"
+                    <input type="text"
+                           id="cpf"
+                           name="cpf"
+                           placeholder="000.000.000-00"
                            pattern="\d{3}\.\d{3}\.\d{3}-\d{2}"
-                           placeholder="000.000.000-00" required>
+                           maxlength="14"
+                           inputmode="numeric"
+                           required>
 
                     <label for="rg">RG (opcional):</label>
-                    <input type="text" id="rg" name="rg">
+                    <input type="text"
+                           id="rg"
+                           name="rg"
+                           placeholder="Digite seu RG">
 
                     <label for="genero">Gênero:</label>
-                    <select id="genero" name="genero">
+                    <select id="genero"
+                            name="genero"
+                            required>
+
+                        <option value="" disabled selected>
+                            Selecione uma opção
+                        </option>
+
                         <option value="masculino">Masculino</option>
                         <option value="feminino">Feminino</option>
                         <option value="nao_informar">Prefiro não informar</option>
+
                     </select>
 
                     <label for="telefone">Telefone:</label>
-                    <input type="text" id="telefone" name="telefone"
+                    <input type="tel"
+                           id="telefone"
+                           name="telefone"
+                           placeholder="(00) 00000-0000"
                            pattern="\(\d{2}\) \d{5}-\d{4}"
-                           placeholder="(00) 00000-0000" required>
+                           maxlength="15"
+                           autocomplete="tel"
+                           inputmode="numeric"
+                           required>
 
                     <label for="email">E-mail:</label>
-                    <input type="email" id="email" name="email" required>
+                    <input type="email"
+                           id="email"
+                           name="email"
+                           placeholder="exemplo@email.com"
+                           autocomplete="email"
+                           required>
 
                 </fieldset>
 
@@ -85,24 +124,48 @@
                     <legend>Endereço</legend>
 
                     <label for="estado">Estado:</label>
-                    <input type="text" id="estado" name="estado" required>
+                    <input type="text"
+                           id="estado"
+                           name="estado"
+                           placeholder="Ex: Maranhão"
+                           required>
 
                     <label for="cidade">Cidade:</label>
-                    <input type="text" id="cidade" name="cidade" required>
+                    <input type="text"
+                           id="cidade"
+                           name="cidade"
+                           placeholder="Digite sua cidade"
+                           required>
 
                     <label for="cep">CEP:</label>
-                    <input type="text" id="cep" name="cep"
+                    <input type="text"
+                           id="cep"
+                           name="cep"
+                           placeholder="00000-000"
                            pattern="\d{5}-\d{3}"
-                           placeholder="00000-000" required>
+                           maxlength="9"
+                           inputmode="numeric"
+                           required>
 
                     <label for="logradouro">Logradouro:</label>
-                    <input type="text" id="logradouro" name="logradouro" required>
+                    <input type="text"
+                           id="logradouro"
+                           name="logradouro"
+                           placeholder="Rua, avenida, travessa..."
+                           required>
 
                     <label for="numero">Número:</label>
-                    <input type="text" id="numero" name="numero" required>
+                    <input type="text"
+                           id="numero"
+                           name="numero"
+                           placeholder="Número da residência"
+                           required>
 
                     <label for="complemento">Complemento (opcional):</label>
-                    <input type="text" id="complemento" name="complemento">
+                    <input type="text"
+                           id="complemento"
+                           name="complemento"
+                           placeholder="Casa, apartamento, bloco...">
 
                 </fieldset>
 
@@ -113,20 +176,31 @@
 
                     <label for="escolaridade">Escolaridade:</label>
 
-                    <select id="escolaridade" name="escolaridade">
-                        <option>Ensino Fundamental</option>
-                        <option>Ensino Médio</option>
-                        <option>Ensino Técnico</option>
-                        <option>Ensino Superior</option>
-                        <option>Pós-graduação</option>
+                    <select id="escolaridade"
+                            name="escolaridade"
+                            required>
+
+                        <option value="" disabled selected>
+                            Selecione sua escolaridade
+                        </option>
+
+                        <option value="fundamental">Ensino Fundamental</option>
+                        <option value="medio">Ensino Médio</option>
+                        <option value="tecnico">Ensino Técnico</option>
+                        <option value="superior">Ensino Superior</option>
+                        <option value="pos">Pós-graduação</option>
+
                     </select>
 
                     <label for="area_interesse">
                         Área de Interesse na Tecnologia:
                     </label>
 
-                    <input type="text" id="area_interesse"
-                           name="area_interesse" required>
+                    <input type="text"
+                           id="area_interesse"
+                           name="area_interesse"
+                           placeholder="Ex: Desenvolvimento Web, Dados..."
+                           required>
 
                 </fieldset>
 
@@ -135,56 +209,89 @@
 
                     <legend>Teste de Nivelamento</legend>
 
-                    <label>Você tem experiência prévia com tecnologia?</label>
+                    <label>
+                        Você tem experiência prévia com tecnologia?
+                    </label>
 
-                    <input type="radio" id="experiencia_sim"
-                           name="experiencia" value="sim">
+                    <div class="opcoes-radio">
 
-                    <label for="experiencia_sim">Sim</label>
+                        <label for="experiencia_sim">
+                            <input type="radio"
+                                   id="experiencia_sim"
+                                   name="experiencia"
+                                   value="sim"
+                                   required>
+                            Sim
+                        </label>
 
-                    <input type="radio" id="experiencia_nao"
-                           name="experiencia" value="nao">
+                        <label for="experiencia_nao">
+                            <input type="radio"
+                                   id="experiencia_nao"
+                                   name="experiencia"
+                                   value="nao"
+                                   required>
+                            Não
+                        </label>
 
-                    <label for="experiencia_nao">Não</label>
+                    </div>
 
                     <label for="descricao_experiencia">
                         Se sim, descreva:
                     </label>
 
                     <textarea id="descricao_experiencia"
-                              name="descricao_experiencia"></textarea>
+                              name="descricao_experiencia"
+                              placeholder="Descreva sua experiência com tecnologia..."
+                              disabled></textarea>
 
                     <label>Conhecimentos prévios:</label>
 
-                    <div class="opcoes-conhecimentos">
+                    <p class="texto-auxiliar">
+                        Selecione pelo menos uma opção.
+                    </p>
+
+                    <div class="opcoes-conhecimentos"
+                         id="grupo-conhecimentos">
 
                         <label>
-                            <input type="checkbox" name="conhecimentos[]" value="html">
+                            <input type="checkbox"
+                                   name="conhecimentos[]"
+                                   value="html">
                             HTML/CSS
                         </label>
 
                         <label>
-                            <input type="checkbox" name="conhecimentos[]" value="javascript">
+                            <input type="checkbox"
+                                   name="conhecimentos[]"
+                                   value="javascript">
                             JavaScript
                         </label>
 
                         <label>
-                            <input type="checkbox" name="conhecimentos[]" value="banco">
+                            <input type="checkbox"
+                                   name="conhecimentos[]"
+                                   value="banco">
                             Banco de Dados
                         </label>
 
                         <label>
-                            <input type="checkbox" name="conhecimentos[]" value="redes">
+                            <input type="checkbox"
+                                   name="conhecimentos[]"
+                                   value="redes">
                             Redes de Computadores
                         </label>
 
                         <label>
-                            <input type="checkbox" name="conhecimentos[]" value="seguranca">
+                            <input type="checkbox"
+                                   name="conhecimentos[]"
+                                   value="seguranca">
                             Segurança da Informação
                         </label>
 
                         <label>
-                            <input type="checkbox" name="conhecimentos[]" value="outros">
+                            <input type="checkbox"
+                                   name="conhecimentos[]"
+                                   value="outros">
                             Outros
                         </label>
 
@@ -229,7 +336,7 @@
 
                     <label for="documento">
                         Envie seus documentos: Foto da identidade
-                        (frente e verso), comprovante de residência.
+                        (frente e verso) e comprovante de residência.
                     </label>
 
                     <input type="file"
@@ -239,7 +346,19 @@
                            accept="image/*,application/pdf"
                            required>
 
+                    <p class="texto-auxiliar">
+                        Formatos aceitos: imagens e PDF.
+                        Selecione todos os documentos necessários.
+                    </p>
+
                 </fieldset>
+
+                <!-- MENSAGEM GERAL -->
+                <div id="mensagem-geral"
+                     class="confirmation-message"
+                     role="alert"
+                     aria-live="assertive">
+                </div>
 
                 <!-- BOTÕES -->
                 <div class="botoes">
@@ -260,6 +379,7 @@
 
     </div>
 
+    <!-- SCRIPTS -->
     <script src="snow.js"></script>
     <script src="validacao.js"></script>
 
