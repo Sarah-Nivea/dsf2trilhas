@@ -58,10 +58,8 @@ body {
         100% 100%;
 
     color: var(--text-primary);
-
     min-height: 100vh;
     padding: 20px;
-
     position: relative;
 }
 
@@ -83,7 +81,6 @@ body::before {
         radial-gradient(2px 2px at 50% 50%, #F67841, transparent);
 
     background-size: 350px 350px;
-
     pointer-events: none;
 
     animation: brilho-estrelas 4s ease-in-out infinite alternate;
@@ -497,7 +494,6 @@ button[type="reset"]:hover {
         transform: translate3d(50px, 110vh, 0) rotate(360deg);
         opacity: 0;
     }
-
 }
 
 /* =========================================
@@ -536,7 +532,6 @@ button[type="reset"]:hover {
         width: 100%;
         max-width: 750px;
     }
-
 }
 
 /* =========================================
@@ -581,7 +576,6 @@ button[type="reset"]:hover {
     .imagem-lateral p {
         font-size: 15px;
     }
-
 }
 
 /* =========================================
@@ -602,11 +596,14 @@ button[type="reset"]:hover {
     button {
         transition: none;
     }
+}
 
-
-
+/* =========================================
+   VALIDAÇÃO DOS CAMPOS
+========================================= */
 
 /* Campo com erro */
+
 .campo-erro {
     border: 2px solid #dc2626 !important;
     background-color: #fff1f2 !important;
@@ -614,6 +611,7 @@ button[type="reset"]:hover {
 }
 
 /* Mensagem de erro */
+
 .mensagem-erro {
     display: block;
     color: #dc2626;
@@ -624,23 +622,26 @@ button[type="reset"]:hover {
 }
 
 /* Ícone de erro */
+
 .icone-erro {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+
     width: 18px;
     height: 18px;
+
     background-color: #dc2626;
     color: white;
+
     border-radius: 50%;
+
     font-size: 12px;
     margin-right: 4px;
 }
 
-/* Destaque ao passar o mouse */
+/* Destaque ao passar o foco no campo com erro */
+
 .campo-erro:focus {
     box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.15);
-}
-
-
 }
