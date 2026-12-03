@@ -155,6 +155,8 @@ body::before {
     object-fit: contain;
 
     margin-top: 60px;
+   
+    border-radius: 20px;
 }
 
 .imagem-lateral h2 {
