@@ -39,7 +39,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         codigo.classList.add("codigo-flutuante");
 
-        codigo.textContent = trechosCodigo[Math.floor(Math.random() * trechosCodigo.lentgth)];
+        codigo.textContent = trechosCodigo[Math.floor(Math.random() * trechosCodigo.length)];
 
         // Posição horizontal aleatória
         codigo.style.left = Math.random() * 100 + "%";
@@ -58,7 +58,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         // Transparência
         codigo.style.opacity =
-            (Math.random() * 0.45 + 0.2;).toxFixed(2); 
+            (Math.random() * 0.45 + 0.2).toxFixed(2); 
 
         // Adiciona à tela
         container.appendChild(codigo);
