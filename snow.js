@@ -1,6 +1,6 @@
 
 /* =========================================
-   EFEITO DE NEVE CAINDO
+   EFEITO DE CÓDIGO SUBINDO
 ========================================= */
 
 document.addEventListener("DOMContentLoaded", function () {
@@ -14,47 +14,54 @@ document.addEventListener("DOMContentLoaded", function () {
         return;
     }
 
-    // Cria o recipiente da neve
-    const snowContainer = document.createElement("div");
+    // Cria o recipiente dos códigos
+    const container = document.createElement("div");
 
-    snowContainer.id = "snow-container";
+    container.id = "snow-container";
 
-    document.body.appendChild(snowContainer);
+    document.body.appendChild(container);
 
-    // Quantidade de flocos
-    const quantidadeFlocos = 80;
+    // Códigos 
 
-    // Criação dos flocos
-    for (let i = 0; i < quantidadeFlocos; i++) {
+    const trechosCodigo = [
+       "<div>", "</div>", "const", "let", "function()",
+       "{ }", "=>", "if (true)", "return;", "</>",
+       "HTML", "CSS", "JS", "0101", "1010", "import", "export"
+       ];
 
-        const floco = document.createElement("span");
+    // Quantidade de códigos
+    const quantidadeCodigos = 70;
 
-        floco.classList.add("floco");
+    // Criação dos códigos
+    for (let i = 0; i < quantidadeCodigos; i++) {
 
-        // Símbolo da neve
-        floco.innerHTML = "❄";
+        const codigo = document.createElement("span");
+
+        codigo.classList.add("codigo-flutuante");
+
+        codigo.textContent = trechosCodigo[Math.floor(Math.random() * trechosCodigo.lentgth)];
 
         // Posição horizontal aleatória
-        floco.style.left = Math.random() * 100 + "%";
+        codigo.style.left = Math.random() * 100 + "%";
 
         // Tamanho aleatório
-        floco.style.fontSize =
-            (Math.random() * 12 + 8) + "px";
+        codigo.style.fontSize =
+            (Math.random() * 8 + 12) + "px";
 
-        // Velocidade de queda
-        floco.style.animationDuration =
+        // Velocidade de subida
+        codigo.style.animationDuration =
             (Math.random() * 10 + 8) + "s";
 
         // Atraso aleatório
-        floco.style.animationDelay =
-            (Math.random() * -20) + "s";
+        codigo.style.animationDelay =
+            (Math.random() * -18) + "s";
 
         // Transparência
-        floco.style.opacity =
-            Math.random() * 0.7 + 0.3;
+        codigo.style.opacity =
+            (Math.random() * 0.45 + 0.2;).toxFixed(2); 
 
         // Adiciona à tela
-        snowContainer.appendChild(floco);
+        container.appendChild(codigo);
 
     }
 
