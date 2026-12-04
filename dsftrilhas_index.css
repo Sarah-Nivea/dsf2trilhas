@@ -444,7 +444,7 @@ button[type="reset"]:hover {
 }
 
 /* =========================================
-   RECIPIENTE DA NEVE
+   RECIPIENTE DE CÓDIGOS FLUTUANTES
 ========================================= */
 
 #snow-container {
@@ -459,41 +459,45 @@ button[type="reset"]:hover {
     z-index: 0;
 }
 
-/* FLOCOS DE NEVE */
+/* CÓDIGOS FUTUANTES */
 
-.floco {
+.codigo-flutuante {
     position: absolute;
 
-    top: -20px;
+    bottom: -30px;
 
-    color: white;
+    color: #4cc9f0;
 
+    font-family: "Courier New", Courier, monospace;
+
+    font-weight: bold;
+   
     user-select: none;
 
-    text-shadow: 0 0 8px white;
+    white-space: nowrap;
 
-    animation: cair-neve linear infinite;
+    animation: subir-codigo linear infinite;
 }
 
-/* ANIMAÇÃO DA NEVE */
+/* ANIMAÇÃO DE CÓDIGO */
 
-@keyframes cair-neve {
+@keyframes subir-codigo {
 
     0% {
-        transform: translate3d(0, -10px, 0) rotate(0deg);
+        transform: translate3d(0, 0px, 0);
         opacity: 0;
     }
 
     10% {
-        opacity: 0.9;
+        opacity: 0.7;
     }
 
     90% {
-        opacity: 0.9;
+        opacity: 0.7;
     }
 
     100% {
-        transform: translate3d(50px, 110vh, 0) rotate(360deg);
+        transform: translate3d(25px, -110vh, 0);
         opacity: 0;
     }
 }
@@ -590,7 +594,7 @@ button[type="reset"]:hover {
         animation: none;
     }
 
-    .floco {
+    .codigo-flutuante {
         display: none;
         animation: none;
     }
