@@ -58,7 +58,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         // Transparência
         codigo.style.opacity =
-            (Math.random() * 0.45 + 0.2).toxFixed(2); 
+            (Math.random() * 0.45 + 0.2).toFixed(2); 
 
         // Adiciona à tela
         container.appendChild(codigo);
