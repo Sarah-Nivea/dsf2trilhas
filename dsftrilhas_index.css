@@ -131,8 +131,8 @@ body::before {
 
     background: linear-gradient(
         145deg,
-        #2135A6,
-        #172778
+        rgba(33, 53, 166, 0.72),
+        rgba(23, 39, 120, o.78)
     );
 
     border-radius: 15px;
